@@ -5,7 +5,7 @@
 [![IoT Class](https://img.shields.io/badge/IoT%20Class-Local%20Polling-brightgreen.svg)](https://www.home-assistant.io/blog/2016/02/12/classifying-the-internet-of-things/#classifiers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-[繁體中文](README_zh.md) | [English](README.md)
+[简体中文](README_zh-Hans.md) | [繁體中文](README_zh.md) | [English](README.md)
 
 專為 **控控樂 (KKL / Yunmu)** 藍牙智慧測電計量插座（**YM-S1-BE**、**YM-S1-BES** 系列）打造的 Home Assistant 自訂整合。
 

@@ -3,48 +3,48 @@
     "step": {
       "user": {
         "title": "选择 KKL 蓝牙设备",
-        "description": "选择已扫描到的 KKL 设备或选择手动输入。",
+        "description": "选择已发现的 KKL 蓝牙设备，或选择手动输入。",
         "data": {
           "mac": "设备"
         }
       },
       "confirm": {
-        "title": "设置 KKL 蓝牙设备",
-        "description": "为 {name} 设置参数（测电插座为 100% 本地蓝牙通信，通常只需确认间隔时间）：",
+        "title": "配置 KKL 蓝牙设备",
+        "description": "为 {name} 配置参数（计量插座完全在本地蓝牙运行，通常只需要设置轮询间隔）：",
         "sections": {
           "optional_settings": {
-            "name": "选填项目（纯本地控制可直接忽略）",
-            "description": "测电插座为纯本地离线运行，以下栏位皆为非必填，留空即可正常使用。",
+            "name": "可选设置（仅本地蓝牙使用时无需填写）",
+            "description": "这些字段在纯本地蓝牙模式下不需要填写，留空即可。",
             "data": {
-              "sn": "设备序号 (SN)",
+              "sn": "设备序列号 (SN)",
               "token": "微信小程序 Token",
               "pin": "PIN 码"
             },
             "data_description": {
-              "sn": "选填（例如 KK00264IE429），仅供 HA 设备卡片显示官方序号；留空则以 MAC 识别",
-              "token": "选填。纯本地蓝牙控制请留空；填入后仅用于向云端查询设备备注",
-              "pin": "选填。测电插座无需填写，留空即可"
+              "sn": "可选（例如 KK00264IE429），仅用于在 HA 设备信息中显示；留空则使用 MAC 地址识别",
+              "token": "可选。仅本地蓝牙使用时请留空；填写后只用于向云端查询设备备注",
+              "pin": "可选。计量插座无需填写，留空即可"
             }
           }
         },
         "data": {
           "scan_interval": "数据轮询间隔（秒）",
-          "sn": "设备序号 (SN)",
+          "sn": "设备序列号 (SN)",
           "token": "微信小程序 Token",
           "pin": "PIN 码"
         },
         "data_description": {
-          "scan_interval": "向插座轮询实时功率与电量的频率（默认 30 秒，蓝牙建议 10~60 秒）",
-          "sn": "选填（例如 KK00264IE429），仅供 HA 设备卡片显示官方序号；留空则以 MAC 识别",
-          "token": "选填。纯本地蓝牙控制请留空；填入后仅用于向云端查询设备备注",
-          "pin": "选填。测电插座无需填写，留空即可"
+          "scan_interval": "实时功率与累计电量的轮询频率（默认 30 秒，蓝牙建议 10-60 秒）",
+          "sn": "可选（例如 KK00264IE429），仅用于在 HA 设备信息中显示；留空则使用 MAC 地址识别",
+          "token": "可选。仅本地蓝牙使用时请留空；填写后只用于向云端查询设备备注",
+          "pin": "可选。计量插座无需填写，留空即可"
         }
       },
       "manual": {
         "title": "手动添加设备",
         "description": "请输入 KKL 设备的蓝牙 MAC 地址。",
         "data": {
-          "mac": "蓝牙 MAC 地址 (例如 25:12:15:04:C4:B3)",
+          "mac": "蓝牙 MAC 地址（例如 25:12:15:04:C4:B3）",
           "device_type": "设备类型"
         }
       }
@@ -53,41 +53,41 @@
       "invalid_mac": "无效的蓝牙 MAC 地址格式。"
     },
     "abort": {
-      "already_configured": "此设备已完成配置。"
+      "already_configured": "此设备已配置。"
     }
   },
   "options": {
     "step": {
       "init": {
-        "title": "KKL BLE 参数设置",
+        "title": "KKL BLE 选项",
         "description": "调整设备运行参数：",
         "sections": {
           "optional_settings": {
-            "name": "选填项目（纯本地控制可直接忽略）",
-            "description": "测电插座为纯本地离线运行，以下栏位皆为非必填，留空即可正常使用。",
+            "name": "可选设置（仅本地蓝牙使用时无需填写）",
+            "description": "这些字段在纯本地蓝牙模式下不需要填写，留空即可。",
             "data": {
-              "sn": "设备序号 (SN)",
+              "sn": "设备序列号 (SN)",
               "token": "微信小程序 Token",
               "pin": "PIN 码"
             },
             "data_description": {
-              "sn": "选填（例如 KK00264IE429），仅供 HA 设备卡片显示官方序号；留空则以 MAC 识别",
-              "token": "选填。纯本地蓝牙控制请留空；填入后仅用于向云端查询设备备注",
-              "pin": "选填。测电插座无需填写，留空即可"
+              "sn": "可选（例如 KK00264IE429），仅用于在 HA 设备信息中显示；留空则使用 MAC 地址识别",
+              "token": "可选。仅本地蓝牙使用时请留空；填写后只用于向云端查询设备备注",
+              "pin": "可选。计量插座无需填写，留空即可"
             }
           }
         },
         "data": {
           "scan_interval": "数据轮询间隔（秒）",
-          "sn": "设备序号 (SN)",
+          "sn": "设备序列号 (SN)",
           "token": "微信小程序 Token",
           "pin": "PIN 码"
         },
         "data_description": {
-          "scan_interval": "向插座轮询实时功率与电量的频率（默认 30 秒，蓝牙建议 10~60 秒）",
-          "sn": "选填（例如 KK00264IE429），仅供 HA 设备卡片显示官方序号；留空则以 MAC 识别",
-          "token": "选填。纯本地蓝牙控制请留空；填入后仅用于向云端查询设备备注",
-          "pin": "选填。测电插座无需填写，留空即可"
+          "scan_interval": "实时功率与累计电量的轮询频率（默认 30 秒，蓝牙建议 10-60 秒）",
+          "sn": "可选（例如 KK00264IE429），仅用于在 HA 设备信息中显示；留空则使用 MAC 地址识别",
+          "token": "可选。仅本地蓝牙使用时请留空；填写后只用于向云端查询设备备注",
+          "pin": "可选。计量插座无需填写，留空即可"
         }
       }
     }
@@ -95,13 +95,13 @@
   "entity": {
     "sensor": {
       "voltage": {
-        "name": "即时电压"
+        "name": "电压"
       },
       "current": {
-        "name": "即时电流"
+        "name": "电流"
       },
       "power": {
-        "name": "即时功率"
+        "name": "功率"
       },
       "power_factor": {
         "name": "功率因数"
@@ -110,10 +110,10 @@
         "name": "累计电量"
       },
       "cost": {
-        "name": "累计金额"
+        "name": "累计费用"
       },
       "duration": {
-        "name": "累计时长"
+        "name": "累计通电时长"
       },
       "co2_emission": {
         "name": "碳排放量"
@@ -127,21 +127,21 @@
     },
     "switch": {
       "outlet": {
-        "name": "插座开关"
+        "name": "插座"
       }
     },
     "button": {
       "sync_data": {
-        "name": "更新数据"
+        "name": "同步数据"
       },
       "clear_energy": {
         "name": "电量清零"
       },
       "clear_time": {
-        "name": "时间清零"
+        "name": "时长清零"
       },
       "clear_cost": {
-        "name": "金额清零"
+        "name": "费用清零"
       },
       "clear_all": {
         "name": "全部清零"
@@ -149,18 +149,18 @@
     },
     "number": {
       "electric_price": {
-        "name": "电费单价"
+        "name": "电价"
       },
       "power_limit": {
-        "name": "告警功率"
+        "name": "功率限制"
       },
       "inching_time": {
-        "name": "点动定时时间"
+        "name": "点动时长"
       }
     },
     "select": {
       "power_on_status": {
-        "name": "通电默认状态",
+        "name": "上电默认状态",
         "state": {
           "off": "始终关闭",
           "on": "始终开启",

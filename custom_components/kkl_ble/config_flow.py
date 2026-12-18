@@ -159,7 +159,7 @@ class KKLConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             mac: f"{info.advertisement.local_name or mac} ({mac}, RSSI: {info.rssi} dBm)"
             for mac, info in self._discovered_devices.items()
         }
-        device_options["manual"] = "Manually enter MAC address / 手動輸入 MAC 地址"
+        device_options["manual"] = "Manually enter MAC address / 手动输入 MAC 地址"
 
         schema = vol.Schema({vol.Required(CONF_MAC): vol.In(device_options)})
         return self.async_show_form(

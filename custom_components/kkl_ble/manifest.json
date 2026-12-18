@@ -1,9 +1,11 @@
 {
   "domain": "kkl_ble",
   "name": "KKL BLE",
-  "codeowners": ["@wescom"],
+  "codeowners": [
+    "@wescom"
+  ],
   "config_flow": true,
-  "documentation": "https://github.com/home-assistant/core",
+  "documentation": "https://github.com/hlhk2017/kkl_ble",
   "integration_type": "device",
   "iot_class": "local_polling",
   "bluetooth": [
@@ -11,11 +13,14 @@
       "local_name": "YUNM*"
     }
   ],
-  "dependencies": ["bluetooth"],
+  "dependencies": [
+    "bluetooth"
+  ],
   "requirements": [
     "cryptography>=3.4.0",
     "bleak>=0.20.0",
     "bleak-retry-connector>=3.0.0"
   ],
-  "version": "1.1.0"
+  "version": "1.1.0",
+  "issue_tracker": "https://github.com/hlhk2017/kkl_ble/issues"
 }

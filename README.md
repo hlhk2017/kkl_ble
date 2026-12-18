@@ -5,7 +5,7 @@
 [![IoT Class](https://img.shields.io/badge/IoT%20Class-Local%20Polling-brightgreen.svg)](https://www.home-assistant.io/blog/2016/02/12/classifying-the-internet-of-things/#classifiers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-[English](README.md) | [繁體中文](README_zh.md)
+[English](README.md) | [简体中文](README_zh-Hans.md) | [繁體中文](README_zh.md)
 
 <img src="https://github.com/wescom-code/kkl_ble/blob/ddb1cec69266962329cc6cd905189f0629956760/custom_components/kkl_ble/brand/icon.png" style="height:128px;" />
 
