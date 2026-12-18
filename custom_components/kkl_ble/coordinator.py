@@ -54,6 +54,7 @@ class KKLDataUpdateCoordinator(DataUpdateCoordinator[KKLDeviceBase]):
         self._cached_working_frame: bytes | None = None
         self._response_future: asyncio.Future[bytes] | None = None
         self._failed_poll_count: int = 0
+        self._per_device_scan_done: bool = False
         self._ble_device: Any | None = None
         self._has_fresh_advertisement: bool = False
         self._synced_registry_meta: tuple[str, str, str | None] | None = None
@@ -402,6 +403,7 @@ class KKLDataUpdateCoordinator(DataUpdateCoordinator[KKLDeviceBase]):
         frame: bytes,
         wait_response: bool = True,
         timeout: float = DEFAULT_TIMEOUT,
+        quiet: bool = False,
     ) -> bytes | None:
         """Send command frame over BLE in 20-byte chunks and optionally wait for response."""
         async with self._lock:
@@ -480,7 +482,10 @@ class KKLDataUpdateCoordinator(DataUpdateCoordinator[KKLDeviceBase]):
                     return response
 
             except asyncio.TimeoutError:
-                _LOGGER.warning("Timeout waiting for response from %s", self.mac)
+                if quiet:
+                    _LOGGER.debug("Timeout waiting for response from %s", self.mac)
+                else:
+                    _LOGGER.warning("Timeout waiting for response from %s", self.mac)
                 return None
             except (BleakError, Exception) as err:
                 _LOGGER.warning("Error transmitting command to %s: %s", self.mac, err)
@@ -626,6 +631,37 @@ class KKLDataUpdateCoordinator(DataUpdateCoordinator[KKLDeviceBase]):
                 )
                 break
 
+        # Some YunMu/SRCN meters use a per-device read payload [s, s^0x08, s]
+        # issued by the vendor cloud; it cannot be derived from the MAC. Probe
+        # the 256 possibilities once when no working frame is known yet, then
+        # persist the accepted frame so later polls reuse it.
+        if response is None and self._cached_working_frame is None and not self._per_device_scan_done:
+            self._per_device_scan_done = True
+            for s in range(256):
+                payload = bytes([s, s ^ 0x08, s])
+                frame = create_long_frame(self.mac, payload, mode=1)
+                probe_response = await self.async_send_command(
+                    frame, wait_response=True, timeout=0.5, quiet=True
+                )
+                if probe_response is None:
+                    continue
+                response = probe_response
+                self._cached_working_frame = frame
+                if hasattr(self.device, "_active_poll_cmd"):
+                    self.device._active_poll_cmd = frame
+                self._async_persist_working_frame(frame)
+                _LOGGER.info(
+                    "Discovered per-device read payload for %s: %s (frame %s)",
+                    self.mac,
+                    payload.hex(),
+                    frame.hex(),
+                )
+                break
+            else:
+                _LOGGER.debug(
+                    "Per-device read payload scan for %s found no response", self.mac
+                )
+
         if response is not None:
             self.device.parse_payload(response)
             self.device.available = True
@@ -635,7 +671,7 @@ class KKLDataUpdateCoordinator(DataUpdateCoordinator[KKLDeviceBase]):
             if len(response) == 18 or response.startswith(b"\xca\xc4"):
                 self.device.firmware_version = "V5"
                 self.device.model = "YM-S1-BE"
-                self.device.protocol_mode = "Raw V5 (明文短幀)"
+                self.device.protocol_mode = "Raw V5 (明文短帧)"
                 self.device.protocol_attributes = {
                     "protocol_family": "Raw",
                     "frame_header": "0xCAC4",
@@ -653,7 +689,7 @@ class KKLDataUpdateCoordinator(DataUpdateCoordinator[KKLDeviceBase]):
                         self.device.firmware_version = f"V{unmasked_b[30]}"
                 if not self.device.firmware_version or self.device.firmware_version == "unknown":
                     self.device.firmware_version = "V5" if self._cached_working_frame == f_mode1_v5 else "V4"
-                self.device.protocol_mode = f"Mode 1 {self.device.firmware_version} (遮罩長幀)"
+                self.device.protocol_mode = f"Mode 1 {self.device.firmware_version} (掩码长帧)"
                 self.device.protocol_attributes = {
                     "protocol_family": "Mode 1",
                     "frame_header": "0xECED",
@@ -697,6 +733,7 @@ class KKLDataUpdateCoordinator(DataUpdateCoordinator[KKLDeviceBase]):
                 self._failed_poll_count,
             )
             self._cached_working_frame = None
+            self._per_device_scan_done = False
             if hasattr(self.device, "_active_poll_cmd"):
                 self.device._active_poll_cmd = None
 

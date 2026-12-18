@@ -31,6 +31,7 @@ Operates **100% locally and offline via BLE (Bluetooth Low Energy)** with zero c
     * **Mode 1 V4 (Encrypted Long Frame)**: `YM-S1-BES V4`.
     * **Raw V5 (Plaintext Short Frame)**: `0xCA, 0xC4` header, 18-byte format (`YM-S1-BE V5`).
   * **Working Frame Persistence**: Caches the negotiated working frame into configuration data, enabling instant (~100ms) reconnection upon Home Assistant restart without re-probing.
+  * **Per-Device Read Payload Auto-Discovery**: Some YunMu/SRCN meters use a per-device read payload issued by the vendor cloud (`[s, s^0x08, s]`) that cannot be derived from the MAC. When no cached frame exists and the standard probes do not answer, the integration probes the 256 possible values once and persists the working frame; later polls reuse it directly.
 * **High RF Resilience for Bluetooth Proxies**:
   * **Dual-Tier Timeout Engine**: 3.5s for cached working frames (accommodating Wi-Fi proxy jitter) and 2-attempt 1.5s probing (filtering out single-packet RF drops).
   * **Keep-Alive Architecture**: Avoids rapid disconnects and reconnects, preventing GATT Error `-2` on ESPHome proxies.

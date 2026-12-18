@@ -44,7 +44,7 @@ class KKLDeviceBase(ABC):
         self.name = name or f"KKL {device_type.value.capitalize()} ({self.mac[-5:].replace(':', '')})"
         self.model = f"KKL-{device_type.value.upper()}"
         self.firmware_version = "1.0.0"
-        self.protocol_mode: str = "協商中 (Probing)"
+        self.protocol_mode: str = "协商中 (Probing)"
         self.protocol_attributes: dict[str, Any] = {}
         self.rssi: int | None = None
         self.available: bool = False
